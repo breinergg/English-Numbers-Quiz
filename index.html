@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Quiz interactivo para aprender los números en inglés. Práctica con audio, escritura, emparejamiento y más."
+        />
+        <title>English Numbers Quiz</title>
+        <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+        <link rel="stylesheet" href="styles.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <div class="bg-decoration" aria-hidden="true">
+            <span class="bg-circle bg-circle--1"></span>
+            <span class="bg-circle bg-circle--2"></span>
+            <span class="bg-circle bg-circle--3"></span>
+        </div>
+
+        <main class="app">
+            <!--PANTALLA DE BIENVENIDA-->
+            <section
+                id="welcome-screen"
+                class="screen screen--active"
+                aria-labelledby="welcome-title"
+            >
+                <article class="card card--welcome">
+                    <div class="logo" aria-hidden="true">
+                        <span class="logo__digit">1</span>
+                        <span class="logo__digit">2</span>
+                        <span class="logo__digit">3</span>
+                    </div>
+                    <h1 id="welcome-title" class="welcome__title">
+                        English Numbers <span class="accent">Quiz</span>
+                    </h1>
+                    <p class="welcome__subtitle">
+                        Aprende y practica los números en inglés a través de ejercicios interactivos con dificultad progresiva.
+                    </p>
+
+                    <div class="info-grid info-grid--two" role="list">
+                        <div class="info-grid__item" role="listitem">
+                            <span class="info-grid__icon" aria-hidden="true">🎯</span>
+                            <span class="info-grid__label">Niveles</span>
+                            <span class="info-grid__value">3</span>
+                        </div>
+                        <div class="info-grid__item" role="listitem">
+                            <span class="info-grid__icon" aria-hidden="true">⚡</span>
+                            <span class="info-grid__label">Preguntas</span>
+                            <span class="info-grid__value" id="welcome-question-count">38</span>
+                        </div>
+                    </div>
+
+                    <ul class="features-list">
+                        <li><span aria-hidden="true">✓</span> Selección múltiple visual</li>
+                        <li><span aria-hidden="true">✓</span> Audios interactivos</li>
+                        <li><span aria-hidden="true">✓</span> Tarjetas conectables</li>
+                        <li><span aria-hidden="true">✓</span> Validación inteligente</li>
+                    </ul>
+
+                    <button
+                        id="start-btn"
+                        class="btn btn--primary btn--large"
+                        type="button"
+                    >
+                        Comenzar Quiz
+                        <span class="btn__arrow" aria-hidden="true">→</span>
+                    </button>
+                </article>
+            </section>
+
+            <!--PANTALLA DEL QUIZ-->
+            <section
+                id="quiz-screen"
+                class="screen"
+                aria-labelledby="question-instruction"
+            >
+                <header class="quiz-header">
+                    <div class="quiz-header__top">
+                        <span id="level-badge" class="badge badge--level">Nivel 1</span>
+                        <div class="score-display" aria-label="Puntuación actual">
+                            <span class="score-display__icon" aria-hidden="true">★</span>
+                            <span id="score-value">0</span>
+                            <span class="score-display__total">/<span id="score-total">0</span></span>
+                        </div>
+                    </div>
+                    <div class="progress" aria-label="Progreso del quiz">
+                        <div class="progress__bar">
+                            <div id="progress-fill" class="progress__fill"></div>
+                        </div>
+                        <span id="progress-text" class="progress__text">Pregunta 1 de 38</span>
+                    </div>
+                </header>
+
+                <article class="card card--quiz">
+                    <h2 id="question-instruction" class="instruction"></h2>
+                    <div id="question-container" class="question-container"></div>
+
+                    <div
+                        id="feedback"
+                        class="feedback"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                    <div class="quiz-actions">
+                        <button
+                            id="check-btn"
+                            class="btn btn--primary"
+                            type="button"
+                            disabled
+                        >
+                            Validar respuesta
+                        </button>
+                        <button
+                            id="next-btn"
+                            class="btn btn--secondary hidden"
+                            type="button"
+                        >
+                            Siguiente
+                            <span class="btn__arrow" aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </article>
+            </section>
+
+            <!--PANTALLA DE RESULTADOS-->
+            <section
+                id="results-screen"
+                class="screen"
+                aria-labelledby="results-title"
+            >
+                <article class="card card--results">
+                    <div id="results-emoji" class="results__emoji" aria-hidden="true">🎉</div>
+                    <h1 id="results-title" class="results__title">¡Quiz finalizado!</h1>
+                    <p id="results-message" class="results__message">
+                        Buen trabajo aprendiendo los números en inglés.
+                    </p>
+
+                    <div class="results-stats" role="list">
+                        <div class="stat" role="listitem">
+                            <span class="stat__label">Aciertos</span>
+                            <span id="final-score" class="stat__value">0</span>
+                        </div>
+                        <div class="stat stat--accent" role="listitem">
+                            <span class="stat__label">Total</span>
+                            <span id="total-score" class="stat__value">0</span>
+                        </div>
+                        <div class="stat" role="listitem">
+                            <span class="stat__label">Porcentaje</span>
+                            <span id="percentage" class="stat__value">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="results__bar" aria-hidden="true">
+                        <div id="results-fill" class="results__bar-fill"></div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button
+                            id="restart-btn"
+                            class="btn btn--primary btn--large"
+                            type="button"
+                        >
+                            Reiniciar Quiz
+                        </button>
+                        <button
+                            id="home-btn"
+                            class="btn btn--outline btn--large"
+                            type="button"
+                        >
+                            <span class="btn__home-icon" aria-hidden="true">⌂</span>
+                            Inicio
+                        </button>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p class="site-footer__copy">
+                &copy; <span id="current-year">2026</span> English Numbers Quiz. Todos los
+                derechos reservados.
+            </p>
+            <p class="site-footer__author">
+                Desarrollado por <strong>Breiner Gonzalez Machado</strong>
+            </p>
+        </footer>
+
+        <script src="data.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
