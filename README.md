@@ -4,7 +4,7 @@ Quiz web interactivo para practicar la lectura y escritura de números en inglé
 
 ## Características
 
-- **Dos niveles** (básico e intermedio) con **38 preguntas** y puntuación hasta **42 puntos** (emparejamiento con puntos parciales).
+- **Tres niveles** (básico e intermedio) con **38 preguntas** y puntuación hasta **42 puntos** (emparejamiento con puntos parciales).
 - **Varios tipos de ejercicio:** selección múltiple, completar secuencia, tarjetas conectables, audio con síntesis de voz, traducción inversa, ordenar bloques, contexto con datos reales, verdadero/falso, factura simulada y reto del millón.
 - **Diseño responsive** y estilo moderno (gradientes, tarjetas, animaciones suaves).
 - **Validación flexible** en respuestas de texto: ignora mayúsculas/minúsculas y trata guiones como espacios opcionales (por ejemplo, *ninety-nine* y *ninety nine*).
